@@ -1,0 +1,504 @@
+Smart Movie Watchlist Platform - Task File
+Epic 1: Project Setup & Architecture
+Task 1.1: Initialize Laravel Project
+
+Description:
+Create and configure the Laravel application.
+
+Subtasks:
+
+Create Laravel project.
+Configure .env.
+Configure database connection.
+Install required dependencies.
+Configure Git repository.
+Setup project folder structure.
+
+Acceptance Criteria:
+
+Laravel application runs successfully.
+Database connection works.
+Project is ready for development.
+Task 1.2: Setup Authentication System
+
+Description:
+Implement user authentication using Laravel Breeze.
+
+Subtasks:
+
+Install Laravel Breeze.
+Configure authentication scaffolding.
+Create login page.
+Create registration page.
+Implement logout.
+Add password hashing.
+Add session handling.
+
+Acceptance Criteria:
+
+Users can register.
+Users can login/logout securely.
+Passwords are encrypted.
+Epic 2: Database Implementation
+Task 2.1: Create Users Table
+
+Subtasks:
+
+Use Laravel default users migration.
+Add required fields.
+Add email unique constraint.
+
+Acceptance Criteria:
+
+Users table matches database design.
+Task 2.2: Create Movies Database
+
+Subtasks:
+
+Create movies migration.
+Add TMDB fields:
+tmdb_id
+title
+overview
+poster_path
+release_date
+vote_average
+Add unique constraint on tmdb_id.
+Add title index.
+
+Acceptance Criteria:
+
+Movies can be stored locally from TMDB.
+Task 2.3: Create Genre System
+
+Subtasks:
+
+Create genres table.
+Create movie_genre pivot table.
+Add relationships:
+Movie belongsToMany Genre.
+Genre belongsToMany Movie.
+
+Acceptance Criteria:
+
+Movies can have multiple genres.
+Task 2.4: Create Watchlist System Tables
+
+Subtasks:
+
+Create watchlists migration.
+Add:
+user_id
+movie_id
+status
+is_favorite
+user_rating
+Add unique(user_id, movie_id).
+
+Acceptance Criteria:
+
+User cannot add duplicate movies.
+User interactions are stored correctly.
+Task 2.5: Create Mood System
+
+Subtasks:
+
+Create moods table.
+Seed default moods:
+Happy
+Sad
+Excited
+Relaxed
+Romantic
+Scared
+
+Create:
+
+mood_genre pivot table.
+user_moods table.
+
+Acceptance Criteria:
+
+Mood-to-genre mapping works.
+User mood history is stored.
+Task 2.6: Create Sensitive Scene System
+
+Subtasks:
+Create:
+
+Sensitive Categories:
+
+Violence
+Horror
+Disturbing Content
+Mature Themes
+
+Create sensitive_scene_warnings table:
+
+movie_id
+category_id
+start_time
+end_time
+source
+
+Acceptance Criteria:
+
+Warning metadata can be stored.
+No movie files are stored.
+Task 2.7: Create Recommendation Database Support
+
+Subtasks:
+
+Create movie_similarity table.
+Add similarity_score.
+Add indexes.
+
+Acceptance Criteria:
+
+Similar movies can be stored.
+Epic 3: TMDB API Integration
+Task 3.1: Setup TMDB API Connection
+
+Subtasks:
+
+Create TMDB service class.
+Add API credentials.
+Handle API requests.
+Add error handling.
+
+Acceptance Criteria:
+
+Application can communicate with TMDB.
+Task 3.2: Fetch Popular Movies
+
+Subtasks:
+
+Create popular movies endpoint.
+Store movie data locally.
+Avoid duplicate records.
+
+Acceptance Criteria:
+
+Popular movies display correctly.
+Task 3.3: Fetch Trending Movies
+
+Subtasks:
+
+Implement trending API call.
+Cache responses.
+
+Acceptance Criteria:
+
+Trending movies load successfully.
+Task 3.4: Movie Search
+
+Subtasks:
+
+Create search feature.
+Search by movie title.
+Add pagination.
+
+Acceptance Criteria:
+
+Users can search movies efficiently.
+Task 3.5: Movie Filtering
+
+Subtasks:
+
+Filter by genre.
+Filter by release date.
+Filter by rating.
+
+Acceptance Criteria:
+
+Filters return correct movies.
+Epic 4: Movie Interface
+Task 4.1: Movie Listing Pages
+
+Pages:
+
+Home page.
+Popular movies.
+Trending movies.
+Search results.
+
+Subtasks:
+
+Create movie cards.
+Display:
+Poster
+Title
+Rating
+Release date
+Task 4.2: Movie Details Page
+
+Subtasks:
+Display:
+
+Movie poster.
+Overview.
+Genres.
+Rating.
+Release date.
+Sensitive warnings.
+
+Actions:
+
+Add to watchlist.
+Rate movie.
+Favorite movie.
+
+Acceptance Criteria:
+
+Movie details page works completely.
+Epic 5: Watchlist Features
+Task 5.1: Add Movie To Watchlist
+
+Subtasks:
+
+Create watchlist controller.
+Validate duplicate movies.
+Save user movie relation.
+Task 5.2: Update Watching Status
+
+Subtasks:
+Allow:
+
+Watched.
+Unwatched.
+Task 5.3: Movie Rating System
+
+Subtasks:
+
+Create star rating UI.
+Save rating 1-5.
+Update existing rating.
+Task 5.4: Favorite Movies
+
+Subtasks:
+
+Add favorite toggle.
+Create favorite movies page.
+Task 5.5: User Watchlist Dashboard
+
+Display:
+
+Watched movies.
+Unwatched movies.
+Favorites.
+Ratings.
+Epic 6: Recommendation Engine
+Task 6.1: Analyze User Preferences
+
+Subtasks:
+Analyze:
+
+Favorite genres.
+Ratings.
+Watched movies.
+Task 6.2: Similar Movie Recommendation
+
+Subtasks:
+
+Use movie_similarity table.
+Find related movies.
+Rank recommendations.
+Task 6.3: Dashboard Recommendations
+
+Subtasks:
+Create recommendation section:
+
+Examples:
+
+"Because you liked..."
+"Recommended for you"
+Epic 7: Mood Recommendation System
+Task 7.1: Mood Selection UI
+
+Subtasks:
+Create mood selector:
+
+Happy
+Sad
+Excited
+Relaxed
+Romantic
+Scared
+Task 7.2: Mood Genre Mapping
+
+Subtasks:
+
+Create mappings:
+
+Happy:
+
+Comedy
+Adventure
+Family
+
+Scared:
+
+Horror
+Thriller
+
+Relaxed:
+
+Animation
+Comedy
+Task 7.3: Generate Mood Recommendations
+
+Subtasks:
+
+Save selected mood.
+Retrieve related genres.
+Fetch matching movies.
+Combine with user preferences.
+Epic 8: Sensitive Scene Guide
+Task 8.1: External Warning Integration
+
+Subtasks:
+
+Connect warning source API/service.
+Retrieve movie warnings.
+Task 8.2: Warning Display
+
+Display:
+
+Example:
+
+Category:
+
+Violence
+
+Timeline:
+
+Start time
+End time
+
+Source information.
+
+Task 8.3: Warning Management
+
+Subtasks:
+
+Validate warning data.
+Handle missing warnings.
+Epic 9: UI/UX Development
+Task 9.1: Build Main Layout
+
+Subtasks:
+
+Navbar.
+Footer.
+Responsive layout.
+Theme styling.
+Task 9.2: Loading States
+
+Subtasks:
+Create:
+
+Movie loading skeleton.
+API loading indicators.
+Task 9.3: Empty States
+
+Create states for:
+
+Empty watchlist.
+No search results.
+No recommendations.
+Task 9.4: Error Handling UI
+
+Handle:
+
+TMDB unavailable.
+Database errors.
+Invalid requests.
+Epic 10: Testing
+Task 10.1: Authentication Testing
+
+Test:
+
+Registration.
+Login.
+Logout.
+Authorization.
+Task 10.2: Watchlist Testing
+
+Test:
+
+Add movie.
+Remove movie.
+Rating.
+Favorites.
+Task 10.3: API Testing
+
+Test:
+
+TMDB requests.
+API failures.
+Empty responses.
+Task 10.4: Database Testing
+
+Test:
+
+Relationships.
+Constraints.
+Duplicate prevention.
+Epic 11: Optimization & Deployment
+Task 11.1: Performance Optimization
+
+Subtasks:
+
+Add caching.
+Optimize queries.
+Add pagination.
+Check indexes.
+Task 11.2: Security Improvements
+
+Subtasks:
+
+Validate inputs.
+Protect routes.
+Prevent unauthorized access.
+Task 11.3: Deployment
+
+Subtasks:
+
+Configure production environment.
+Setup database.
+Deploy Laravel application.
+Test production build.
+Suggested Development Order (Sprints)
+Sprint 1: Foundation
+
+✅ Laravel setup
+✅ Authentication
+✅ Database migrations
+✅ Models & relationships
+
+Sprint 2: Movie System
+
+✅ TMDB integration
+✅ Movie browsing
+✅ Search
+✅ Details page
+
+Sprint 3: User Features
+
+✅ Watchlist
+✅ Ratings
+✅ Favorites
+✅ Dashboard
+
+Sprint 4: Intelligence Features
+
+✅ Recommendations
+✅ Mood system
+✅ Similar movies
+
+Sprint 5: Advanced Features
+
+✅ Sensitive Scene Guide
+✅ Optimization
+✅ Testing
+✅ Deployment
